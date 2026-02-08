@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inbox Rewrite Mock</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="title">Inbox</div>
+
+      <button class="email-item active" data-email="0">
+        <div class="subject">Re: Your late response</div>
+        <div class="from">From: Alex</div>
+        <div class="snippet">This is ridiculous. You never…</div>
+      </button>
+
+      <button class="email-item" data-email="1">
+        <div class="subject">Project update needed</div>
+        <div class="from">From: Morgan</div>
+        <div class="snippet">I’m frustrated that this is…</div>
+      </button>
+
+      <button class="email-item" data-email="2">
+        <div class="subject">Invoice issue</div>
+        <div class="from">From: Taylor</div>
+        <div class="snippet">You messed this up again…</div>
+      </button>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div id="subject" class="subject-big"></div>
+        <div id="meta" class="meta"></div>
+      </header>
+
+      <section class="reader">
+        <div class="email-wrap">
+          <div id="emailBody" class="email-body" aria-label="Email content"></div>
+
+          <!-- Blur overlay -->
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <div class="overlay-title">Content covered</div>
+              <div class="overlay-text">
+                You can view a neutral version first, then reveal the original if you want.
+              </div>
+              <div class="overlay-actions">
+                <button id="btnSummarize" class="btn">Show summary</button>
+                <button id="btnRewrite" class="btn">Show polite rewrite</button>
+                <button id="btnReveal" class="btn btn-secondary">Reveal original</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="panel-title">Assistant Panel</div>
+
+          <div class="panel-section">
+            <div class="panel-label">Summary (facts-only)</div>
+            <div id="summary" class="panel-box muted">—</div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-label">Polite rewrite (same meaning)</div>
+            <div id="rewrite" class="panel-box muted">—</div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-label">Controls</div>
+            <div class="controls">
+              <label class="toggle">
+                <input type="checkbox" id="autoCover" checked />
+                Cover content on open
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="autoGenerate" />
+                Auto-generate summary + rewrite
+              </label>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
